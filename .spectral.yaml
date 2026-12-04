@@ -1,0 +1,29 @@
+extends: ["spectral:oas"]
+
+rules:
+  vibra-operation-id-camel-case:
+    description: Los operationId son camelCase (se convierten en nombres de métodos Swift).
+    severity: error
+    given: "$.paths[*][*].operationId"
+    then:
+      function: pattern
+      functionOptions:
+        match: "^[a-z][a-zA-Z0-9]*$"
+
+  vibra-paths-under-v1:
+    description: Todos los paths cuelgan de /v1.
+    severity: warn
+    given: "$.paths"
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions:
+        match: "^/v1/"
+
+  vibra-errors-problem-json:
+    description: Las respuestas de error usan application/problem+json (RFC 7807).
+    severity: warn
+    given: "$.paths[*][*].responses[?(@property >= '400' && @property < '600')].content"
+    then:
+      field: "application/problem+json"
+      function: truthy

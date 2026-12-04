@@ -1,0 +1,32 @@
+# Changelog
+
+Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
+
+## v0.4.0
+
+Solo añade respecto a v0.3.0.
+
+- **Identidad:** `register`, `login` y `refreshSession` pueden responder 429 (Problem Details, con `Retry-After`) al superar el límite de solicitudes por IP.
+
+## v0.3.0
+
+Solo añade respecto a v0.2.0.
+
+- **Identidad** (requiere sesión): `getCurrentUser` (`GET /v1/me`) devuelve `{ id, email, displayName }`; `id` es el código público del usuario. Responde 401 sin sesión válida o si la cuenta ya no existe.
+- **Reproducción** (requiere sesión): `getTrackStream` (`GET /v1/tracks/{id}/stream`) devuelve `{ url, expiresAt }`, una URL firmada de corta duración. Responde 400 con cualquier parámetro de consulta, 401 y 404 si la pista o su audio no están disponibles. El 403 con `previewUrl` todavía no existe.
+
+## v0.2.0
+
+Primera versión generada desde `vibra-backend`. Solo añade respecto a v0.1.0, que no tenía endpoints.
+
+- **Catálogo** (requiere sesión): `listArtists`, `getArtist`, `listArtistAlbums`, `listAlbums`, `getAlbum`, `listAlbumTracks`, `listTracks` y `getTrack`.
+  - Las listas usan `limit` (1 a 50; 20 por defecto) y `cursor`, y responden `{ items, nextCursor }`. Los parámetros desconocidos o repetidos dan 400.
+  - Todas las lecturas devuelven `ETag` y responden 304 con `If-None-Match`.
+  - Álbumes y pistas incluyen `priceCents`, `currency` y `storeProductId`.
+- **Identidad:** `register`, `login` y `refreshSession`.
+- El documento ya no incluye la descripción provisional de `info`.
+
+## v0.1.0
+
+- Esqueleto inicial del contrato: `openapi.json` (OpenAPI 3.1.0) con el esquema `ProblemDetails`, sin endpoints todavía.
+- Reglas de lint en `.spectral.yaml`.
