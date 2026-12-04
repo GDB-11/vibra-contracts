@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.5.0
+
+Solo añade respecto a v0.4.0.
+
+- **Billing** (requiere sesión): `listPlans` (`GET /v1/plans`) devuelve `{ items }` con los planes de suscripción `{ id, interval, priceCents, currency, storeProductId }`, del más barato al más caro. `interval` es `Monthly` o `Annual`. Es una lista sin paginar. Responde 400 con cualquier parámetro de consulta y 401 sin sesión.
+
 ## v0.4.0
 
 Solo añade respecto a v0.3.0.
