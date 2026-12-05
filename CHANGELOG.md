@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.7.0
+
+Añade una respuesta respecto a v0.6.0. **Cambia el comportamiento:** quien no tiene derecho sobre una pista ya no recibe 200.
+
+- **Reproducción:** `getTrackStream` (`GET /v1/tracks/{id}/stream`) solo devuelve 200 con una suscripción activa o con la compra de la pista o de su álbum. Si no, responde 403 (`urn:vibra:problem:playback-locked`) con el esquema `PlaybackLockedProblemDetails`, que añade `previewUrl`: una URL firmada de corta duración a la vista previa AAC de 30 s. `previewUrl` se omite si la pista no tiene vista previa. El 401 incluye ahora las cuentas que ya no existen.
+
 ## v0.6.0
 
 Solo añade respecto a v0.5.0.
