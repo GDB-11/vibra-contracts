@@ -2,6 +2,16 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.8.0
+
+Solo añade respecto a v0.7.0 (sin cambios incompatibles según `oasdiff`).
+
+- **Billing** (requiere sesión): `registerStoreKitTransaction` (`POST /v1/storekit/transactions`) registra una compra o una suscripción con su pago a partir de `{ productId, transactionId, expiresDate }` y devuelve lo mismo que `getEntitlements`. `expiresDate` es obligatoria en las suscripciones y `null` (u omitida) en las compras. Exige la cabecera `Idempotency-Key` (UUID). Responde 400, 401, 403 (`demo-mode-disabled`: el backend no tiene `Billing:DemoMode=true`), 404 (`product-not-found`), 409 (`duplicate-purchase`) y 422 (`idempotency-key-reused`). La app debe dar por terminada la transacción con 200 y con `duplicate-purchase`.
+- **Billing** (requiere sesión): `cancelSubscription` (`DELETE /v1/subscriptions/current`) cancela al final del periodo y devuelve los derechos. Repetirlo no cambia nada. Responde 400 con cualquier parámetro de consulta, 401 y 404 (`no-active-subscription`). No hay reembolsos.
+- **Cambio de comportamiento:** en `getEntitlements`, una suscripción cancelada cuyo periodo ya terminó se lee como `Canceled`; sin cancelación, como `Expired`.
+
+Los valores entre paréntesis son el final de `type` (`urn:vibra:problem:…`).
+
 ## v0.7.0
 
 Añade una respuesta respecto a v0.6.0. **Cambia el comportamiento:** quien no tiene derecho sobre una pista ya no recibe 200.
