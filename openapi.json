@@ -5,6 +5,56 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/v1/me/entitlements": {
+      "get": {
+        "tags": [
+          "Entitlements"
+        ],
+        "operationId": "getEntitlements",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitlementsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/plans": {
       "get": {
         "tags": [
@@ -1133,6 +1183,44 @@
           }
         }
       },
+      "EntitlementsResponse": {
+        "required": [
+          "hasActiveSubscription",
+          "subscription",
+          "purchasedTrackIds",
+          "purchasedAlbumIds"
+        ],
+        "type": "object",
+        "properties": {
+          "hasActiveSubscription": {
+            "type": "boolean"
+          },
+          "subscription": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SubscriptionResponse"
+              }
+            ]
+          },
+          "purchasedTrackIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "purchasedAlbumIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
       "LoginRequest": {
         "required": [
           "email",
@@ -1343,6 +1431,43 @@
           }
         }
       },
+      "SubscriptionResponse": {
+        "required": [
+          "planId",
+          "interval",
+          "status",
+          "currentPeriodEnd",
+          "cancelAtPeriodEnd"
+        ],
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/PlanInterval"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus"
+          },
+          "currentPeriodEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cancelAtPeriodEnd": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SubscriptionStatus": {
+        "enum": [
+          "Active",
+          "Canceled",
+          "PastDue",
+          "Expired"
+        ]
+      },
       "TrackAlbum": {
         "required": [
           "id",
@@ -1503,6 +1628,9 @@
     },
     {
       "name": "Auth"
+    },
+    {
+      "name": "Entitlements"
     },
     {
       "name": "Me"

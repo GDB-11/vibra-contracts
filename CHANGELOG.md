@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.6.0
+
+Solo añade respecto a v0.5.0.
+
+- **Billing** (requiere sesión): `getEntitlements` (`GET /v1/me/entitlements`) devuelve `{ hasActiveSubscription, subscription, purchasedTrackIds, purchasedAlbumIds }`. `subscription` es `null` si el usuario nunca se ha suscrito; si no, `{ planId, interval, status, currentPeriodEnd, cancelAtPeriodEnd }`, con `status` `Active`, `Canceled`, `PastDue` o `Expired`. Las listas no se paginan. Responde 400 con cualquier parámetro de consulta y 401 sin sesión válida o si la cuenta ya no existe.
+
 ## v0.5.0
 
 Solo añade respecto a v0.4.0.
