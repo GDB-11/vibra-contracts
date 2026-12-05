@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.8.1
+
+Corrige cómo se declara un campo anulable. El JSON que viaja no cambia.
+
+- **Billing:** `EntitlementsResponse.subscription` pasa de `oneOf: [null, SubscriptionResponse]` a una referencia a `SubscriptionResponse`, que ahora es `["null", "object"]`. Con la forma anterior, swift-openapi-generator omitía la propiedad en el cliente generado.
+
 ## v0.8.0
 
 Solo añade respecto a v0.7.0 (sin cambios incompatibles según `oasdiff`).
