@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.8.2
+
+Corrige cómo se declaran las enumeraciones. El JSON que viaja no cambia.
+
+- **Billing:** `PlanInterval` y `SubscriptionStatus` declaran ahora `type: string`. Sin él, swift-openapi-generator no generaba el enum y entregaba un valor libre (`OpenAPIValueContainer`) en el cliente.
+
 ## v0.8.1
 
 Corrige cómo se declara un campo anulable. El JSON que viaja no cambia.
