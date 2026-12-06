@@ -2,6 +2,12 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.9.0
+
+Solo añade respecto a v0.8.2 (sin cambios incompatibles: el diff solo contiene líneas añadidas).
+
+- **Billing** (requiere sesión): `listPurchases` (`GET /v1/me/purchases`) lista las compras del usuario autenticado, de la más reciente a la más antigua, con paginación por cursor (`limit` 1–50, `cursor` opaco). Cada elemento trae `purchaseId`, `itemType` (`Track` o `Album`), `itemId` (código público de la pista o del álbum), `priceCents`, `currency` y `purchasedAt` (UTC). Responde 400 (parámetro desconocido o repetido, `limit` fuera de rango, o `cursor` que no es de una compra del usuario, por ejemplo una ya reembolsada) y 401. No devuelve compras reembolsadas.
+
 ## v0.8.2
 
 Corrige cómo se declaran las enumeraciones. El JSON que viaja no cambia.
