@@ -2,6 +2,17 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.10.0
+
+Solo añade campos respecto a v0.9.0 (sin cambios incompatibles: el diff solo contiene líneas añadidas). Pendiente de confirmar con `oasdiff breaking`.
+
+- **Catálogo** (requiere sesión): `TrackResponse` y `AlbumResponse` incluyen `isLocked` (booleano, obligatorio). Indica si el usuario autenticado no puede reproducir ese contenido completo, para dibujar el candado sin que la app aplique reglas de acceso (decisión 009).
+  - Pista: `isLocked` es `false` con una suscripción activa, con la compra de la pista o con la compra de su álbum. Es la misma regla de `getTrackStream`: el candado y el 403 no discrepan.
+  - Álbum: `isLocked` es `false` con una suscripción activa o con la compra de ese álbum. Comprar pistas sueltas no lo desbloquea.
+  - Operaciones afectadas: `listTracks`, `getTrack`, `listAlbums`, `getAlbum`, `listAlbumTracks` y `listArtistAlbums`. Los `operationId` no cambian.
+  - `TrackAlbum` (el álbum dentro de una pista) no lleva `isLocked`: el candado de un álbum se lee de las operaciones de álbum.
+- **Cambio de comportamiento:** las respuestas del catálogo ahora dependen del usuario. Su ETag es distinto por usuario y cambia al comprar o al caducar la suscripción; una cuenta borrada recibe 401 también en estas lecturas.
+
 ## v0.9.0
 
 Solo añade respecto a v0.8.2 (sin cambios incompatibles: el diff solo contiene líneas añadidas).
