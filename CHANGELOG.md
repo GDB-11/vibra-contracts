@@ -2,6 +2,14 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.11.0
+
+Solo añade un campo respecto a v0.10.0 (sin cambios incompatibles: en el documento no se quita ni se cambia ninguna propiedad). Pendiente de confirmar con `oasdiff breaking`.
+
+- **Catálogo:** `ArtistResponse` incluye `image`, una lista de `{ width, url }` (el mismo esquema `CoverImage` de las portadas) o `null`. Es `null` si el artista no tiene imagen o el servidor no tiene configurada la CDN.
+  - Aparece dondequiera que haya un artista: `listArtists`, `getArtist`, el `artist` de un álbum y los `artists` de una pista.
+  - Anchos por defecto: 300, 600 y 800 px. Los `operationId` no cambian.
+
 ## v0.10.0
 
 Solo añade campos respecto a v0.9.0 (sin cambios incompatibles: el diff solo contiene líneas añadidas). Pendiente de confirmar con `oasdiff breaking`.
