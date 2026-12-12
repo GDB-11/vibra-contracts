@@ -2,6 +2,16 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.12.0
+
+Solo añade una operación y un esquema respecto a v0.11.0 (sin cambios incompatibles).
+
+- **Catálogo** (requiere sesión): `search` (`GET /v1/search`) busca artistas, álbumes y pistas sin distinguir mayúsculas ni tildes (la `ñ` coincide con la `n`). Artistas por nombre; álbumes y pistas por título.
+  - Parámetros: `q` (obligatorio, de 2 a 100 caracteres), `limit` (máximo por tipo, 1–20, 5 por defecto), `type` (`artist`, `album` o `track`) y `cursor` (requiere `type`).
+  - Respuesta `SearchResponse`: `artists`, `albums` y `tracks`, cada uno una página `{ items, nextCursor }` con los esquemas del catálogo, incluidos `isLocked` e imágenes. Con `type`, los otros dos grupos llegan vacíos.
+  - Orden: coincidencia exacta, después las que empiezan por el texto y después el resto.
+  - Responde 400 (parámetro desconocido, repetido o no válido, o `cursor` que no corresponde a la búsqueda) y 401. Admite `ETag`.
+
 ## v0.11.0
 
 Solo añade un campo respecto a v0.10.0 (sin cambios incompatibles: en el documento no se quita ni se cambia ninguna propiedad). Pendiente de confirmar con `oasdiff breaking`.
