@@ -2,6 +2,20 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.14.0
+
+Solo añade operaciones y esquemas respecto a v0.13.0 (sin cambios incompatibles).
+
+Biblioteca e historial (VIBR2-1210). Todas las operaciones requieren sesión y solo alcanzan los datos del usuario. Las listas usan `limit` y `cursor`.
+
+- **Listas:** `listPlaylists`, `createPlaylist` (201), `getPlaylist`, `renamePlaylist` y `deletePlaylist` (204) en `/v1/me/playlists`. Devuelven `PlaylistResponse` (`id`, `name`, `trackCount`). `name` es obligatorio y admite hasta 100 caracteres.
+- **Pistas de una lista:** `listPlaylistTracks`, `addPlaylistTrack` (201; 409 al superar las 1000 entradas), `movePlaylistTrack` (204; `position` desde 0, más allá del final deja la entrada la última) y `removePlaylistTrack` (204) en `/v1/me/playlists/{id}/tracks`.
+  - `PlaylistEntryResponse` es `{ id, track }`. Una pista puede repetirse: cada entrada tiene su propio `id`.
+- **Me gusta:** `listLikedTracks` (`PageOfTrackResponse`, de la más reciente a la más antigua), `likeTrack` y `unlikeTrack` (204, idempotentes) en `/v1/me/likes`.
+- **Historial:** `recordPlay` (204; `trackId` y `playedMs`, de 0 a 86 400 000) y `listPlayHistory` (`PlayEventResponse`: `id`, `track`, `playedAt`, `playedMs`) en `/v1/me/history`.
+- La lista o la entrada de otro usuario responde 404. Las pistas que dejan de verse se omiten: una página puede traer menos elementos que `limit` y aun así tener `nextCursor`. `trackCount` sí las cuenta.
+- `trackId`, `playedMs` y `position` figuran como anulables en los cuerpos, pero son obligatorios: sin ellos la respuesta es 400.
+
 ## v0.13.0
 
 Solo añade dos operaciones respecto a v0.12.0 (sin cambios incompatibles).
