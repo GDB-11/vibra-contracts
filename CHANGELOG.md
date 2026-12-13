@@ -2,6 +2,14 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.13.0
+
+Solo añade dos operaciones respecto a v0.12.0 (sin cambios incompatibles).
+
+- **Catálogo** (requiere sesión): listas para los estantes de Inicio (VIBR2-1186), con los parámetros `limit` y `cursor` y las mismas respuestas que `listAlbums` y `listArtists`. Admiten `ETag`.
+  - `listNewReleases` (`GET /v1/albums/new-releases`): álbumes por fecha de salida, del más reciente al más antiguo. Devuelve `PageOfAlbumResponse`, con `isLocked`.
+  - `listFeaturedArtists` (`GET /v1/artists/featured`): artistas según la fecha de su álbum más reciente. Los que solo aparecen en créditos van al final. Devuelve `PageOfArtistResponse`.
+
 ## v0.12.0
 
 Solo añade una operación y un esquema respecto a v0.11.0 (sin cambios incompatibles).
