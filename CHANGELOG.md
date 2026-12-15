@@ -2,6 +2,19 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.15.0
+
+Solo añade operaciones, esquemas y respuestas respecto a v0.14.0 (sin cambios incompatibles).
+
+Ingesta de audio (VIBR2-1200). Solo para cuentas administradoras: las demás reciben 403.
+
+- `createIngestJob` (`POST /v1/ingest-jobs`, 201): `{ trackId }` de una pista sin audio. Devuelve `CreateIngestJobResponse` (`id`, `trackId`, `status`, `uploadUrl`, `uploadExpiresAt`). El FLAC se sube a `uploadUrl` con `PUT` y `Content-Type: audio/flac`, sin pasar por la API.
+- `completeIngestUpload` (`POST /v1/ingest-jobs/{id}/complete`, 200): confirma la subida y deja el trabajo en cola. Repetirlo es seguro.
+- `getIngestJob` (`GET /v1/ingest-jobs/{id}`, 200): `IngestJobResponse` (`id`, `trackId`, `status`, `errorMessage`).
+- `IngestJobStatus`: `AwaitingUpload`, `Queued`, `Processing`, `Succeeded`, `Failed`.
+- 404 si la pista o el trabajo no existen; 409 si la pista ya tiene audio, ya hay un trabajo en curso, el archivo falta o es demasiado grande, o el trabajo falló.
+- `trackId` figura como anulable en el cuerpo, pero es obligatorio.
+
 ## v0.14.0
 
 Solo añade operaciones y esquemas respecto a v0.13.0 (sin cambios incompatibles).
