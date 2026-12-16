@@ -2,6 +2,16 @@
 
 Cambios de la API, el más reciente primero. Versionado semántico (`vMAJOR.MINOR.PATCH`).
 
+## v0.16.0
+
+Solo añade una operación y un esquema respecto a v0.15.0 (sin cambios incompatibles).
+
+Descargas para escuchar sin conexión (VIBR2-1224). Requiere sesión.
+
+- `getTrackDownload` (`GET /v1/tracks/{id}/download`, 200): devuelve `DownloadResponse` (`url`, `expiresAt`, `availableUntil`). `url` es una URL firmada de corta duración al FLAC completo.
+- `availableUntil` es `null` si la pista o su álbum están comprados, y el fin del periodo pagado si el acceso viene de la suscripción. Pasado ese instante, el cliente debe volver a consultar antes de reproducir la descarga.
+- 403 `urn:vibra:problem:download-locked` sin derecho a la pista (sin vista previa). 404 si la pista no existe o no tiene audio completo.
+
 ## v0.15.0
 
 Solo añade operaciones, esquemas y respuestas respecto a v0.14.0 (sin cambios incompatibles).
